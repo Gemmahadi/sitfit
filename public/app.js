@@ -318,7 +318,7 @@
     var dw = person.naturalWidth * s, dh = person.naturalHeight * s;
     ctx.drawImage(person, (W - dw) / 2, (H - dh) / 2, dw, dh);
     // Garment layer: cover-fit into the torso box, feather-masked.
-    var gw = W * 0.66, gh = H * 0.38;
+    var gw = W * 0.58, gh = H * 0.38;
     var gx = (W - gw) / 2, gy = H * 0.34;
     var gc = document.createElement('canvas');
     gc.width = gw; gc.height = gh;
@@ -336,7 +336,7 @@
     gctx.fillRect(0, 0, gw, gh);
     // Multiply in: light flat-lay background vanishes, garment colour stays.
     ctx.save();
-    ctx.globalAlpha = 0.85;
+    ctx.globalAlpha = 0.7;
     ctx.globalCompositeOperation = 'multiply';
     ctx.drawImage(gc, gx, gy);
     ctx.restore();
