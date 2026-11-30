@@ -1,0 +1,59 @@
+{
+  "base": "https://gemmaworks.web.id/sitfit",
+  "checks": {
+    "mode badge shows DEMO": {
+      "ok": true,
+      "detail": ""
+    },
+    "studio garment grid = 12": {
+      "ok": true,
+      "detail": "got 12"
+    },
+    "catalog grid = 12": {
+      "ok": true,
+      "detail": "got 12"
+    },
+    "shop grid = 12": {
+      "ok": true,
+      "detail": "got 12"
+    },
+    "filter magnetic-closures": {
+      "ok": true,
+      "detail": "got 5 (expect 5: g02,g06,g07,g10,g11)"
+    },
+    "demo photo preview visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "try button enabled": {
+      "ok": true,
+      "detail": "Try on Push-Friendly Blazer"
+    },
+    "result badge is DEMO-labelled": {
+      "ok": true,
+      "detail": "DEMO \u2014 MOCK RESULT \u00b7 no Clothsy API call was made"
+    },
+    "fit report has 4 checks": {
+      "ok": true,
+      "detail": ""
+    },
+    "fit score shown": {
+      "ok": true,
+      "detail": ""
+    },
+    "wardrobe has 1 look": {
+      "ok": true,
+      "detail": ""
+    },
+    "zero console errors": {
+      "ok": true,
+      "detail": ""
+    },
+    "zero failed requests": {
+      "ok": true,
+      "detail": ""
+    }
+  },
+  "errors": [],
+  "failed_requests": []
+}

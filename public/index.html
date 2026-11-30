@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SitFit — the fitting room that works sitting down</title>
+<meta name="description" content="SitFit: seated virtual try-on for wheelchair users — 12 adaptive garments, 4 seated-fit checks, 1 saved wardrobe. Powered by Clothsy AI.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="logo" href="#top">Sit<span>Fit</span></a>
+    <nav aria-label="Main">
+      <a href="#try">Try On</a>
+      <a href="#catalog">Catalog</a>
+      <a href="#wardrobe">Wardrobe</a>
+      <a href="#how">How it works</a>
+      <a href="#shop">Shop</a>
+    </nav>
+    <span class="mode-badge" id="modeBadge" title="Try-on mode">…</span>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Fashion for Everyone · HackTheFashion Global'26</p>
+      <h1>The fitting room that works <em>sitting down.</em></h1>
+      <p class="lede">1.3 billion people live with a disability. Wheelchair users are locked out of fitting rooms — and out of every virtual try-on built for standing bodies. <strong>SitFit is the first try-on made for seated bodies.</strong></p>
+      <p class="lede small">Upload a seated photo, pick one of <strong>12 adaptive garments</strong>, and see yourself wearing it as you actually sit — with a <strong>4-point seated-fit report</strong> and a wardrobe you keep.</p>
+      <div class="hero-cta">
+        <a class="btn primary" href="#try">Try it on — free</a>
+        <a class="btn ghost" href="#catalog">Browse 12 adaptive garments</a>
+      </div>
+      <ul class="hero-stats" aria-label="What SitFit gives you">
+        <li><strong>12</strong> adaptive garments</li>
+        <li><strong>4</strong> seated-fit checks</li>
+        <li><strong>1</strong> saved wardrobe</li>
+        <li><strong>75M+</strong> wheelchair users served</li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <img id="heroImg" src="assets/demo-person.jpg" alt="AI-generated demo photo: an adult woman seated in a wheelchair, smiling, wearing a plain top — the photo used for demo try-ons" width="640" height="800">
+      <figcaption>Demo photo — AI-generated, not a real person. <a href="#how">Why AI-generated?</a></figcaption>
+    </figure>
+  </section>
+
+  <!-- TRY-ON STUDIO -->
+  <section id="try" class="section wrap">
+    <h2>Try-on studio</h2>
+    <p class="section-sub">Three steps. Your photo is processed on our server and never stored — the Clothsy image is deleted after 24 hours by their system.</p>
+
+    <div class="studio">
+      <!-- Step 1: photo -->
+      <div class="step" id="stepPhoto">
+        <h3><span class="step-n">1</span> Your seated photo</h3>
+        <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Upload your seated photo">
+          <input type="file" id="personInput" accept="image/jpeg,image/png" hidden>
+          <div class="dz-empty" id="dzEmpty">
+            <p class="dz-icon" aria-hidden="true">⬆</p>
+            <p><strong>Drop a seated photo here</strong> or <span class="linklike">browse files</span></p>
+            <p class="muted">JPEG or PNG, max 4 MB. Front-facing, seated in your chair, plain background works best.</p>
+          </div>
+          <img id="personPreview" class="dz-preview" alt="Your seated photo preview" hidden>
+        </div>
+        <p class="muted small">No photo handy? <button class="linklike" id="useDemoBtn" type="button">Use the demo photo</button> (AI-generated adult, seated in a wheelchair).</p>
+        <label class="consent">
+          <input type="checkbox" id="consentBox">
+          <span>I confirm this is a photo of an <strong>adult</strong> (18+) who consents to an AI try-on, and I understand the result is AI-generated imagery.</span>
+        </label>
+      </div>
+
+      <!-- Step 2: garment -->
+      <div class="step" id="stepGarment">
+        <h3><span class="step-n">2</span> Pick a garment</h3>
+        <div class="filters" id="filters" role="group" aria-label="Filter garments by adaptive feature">
+          <button type="button" data-filter="all" class="chip active">All 12</button>
+          <button type="button" data-filter="seated-cut" class="chip">Seated-cut</button>
+          <button type="button" data-filter="magnetic-closures" class="chip">Magnetic closures</button>
+          <button type="button" data-filter="open-back" class="chip">Open-back</button>
+          <button type="button" data-filter="sensory-friendly" class="chip">Sensory-friendly</button>
+          <button type="button" data-filter="side-zip" class="chip">Side-zip</button>
+          <button type="button" data-filter="easy-pull" class="chip">Easy-pull</button>
+        </div>
+        <div class="garment-grid" id="garmentGrid" aria-live="polite"></div>
+        <p class="muted small" id="selectedGarmentLine">No garment selected yet.</p>
+      </div>
+
+      <!-- Step 3: result -->
+      <div class="step step-result" id="stepResult">
+        <h3><span class="step-n">3</span> Your try-on</h3>
+        <button class="btn primary big" id="tryOnBtn" type="button" disabled>Try it on</button>
+        <div class="progress" id="progress" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p id="progressText">Uploading your photo…</p>
+          <div class="bar"><div id="progressBar"></div></div>
+        </div>
+        <div class="result" id="result" hidden>
+          <p class="result-badge" id="resultBadge"></p>
+          <div class="compare" id="compareBox">
+            <img id="afterImg" alt="Try-on result: you wearing the selected garment, seated">
+            <img id="beforeImg" alt="Your original seated photo">
+            <input type="range" id="compareSlider" min="0" max="100" value="50" aria-label="Compare before and after">
+            <span class="compare-label before">Before</span>
+            <span class="compare-label after">After</span>
+          </div>
+          <p class="muted small" id="resultNote"></p>
+          <div class="result-actions">
+            <button class="btn primary" id="saveLookBtn" type="button">Save to wardrobe</button>
+            <button class="btn ghost" id="downloadBtn" type="button">Download result</button>
+            <button class="btn ghost" id="shareBtn" type="button">Share look</button>
+          </div>
+          <div class="fit-report" id="fitReport">
+            <h4>Seated-fit report — <span id="fitScore"></span></h4>
+            <p class="muted small">Based on this garment's adaptive design features and published seated-fit research — not a measurement of the generated image. Check the real garment's size guide before buying.</p>
+            <ul id="fitList"></ul>
+          </div>
+        </div>
+        <p class="error" id="tryError" hidden></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG -->
+  <section id="catalog" class="section wrap">
+    <h2>The adaptive catalog — 12 garments, 6 adaptive features</h2>
+    <p class="section-sub">Every garment is cut for a seated body and tagged with the features that make it work sitting down. Tap any garment to try it on.</p>
+    <div class="catalog-grid" id="catalogGrid"></div>
+  </section>
+
+  <!-- WARDROBE -->
+  <section id="wardrobe" class="section wrap">
+    <h2>Your wardrobe</h2>
+    <p class="section-sub">Looks you save live here, on this device only (localStorage). Compare, revisit, share — no account, no tracking.</p>
+    <div class="wardrobe-grid" id="wardrobeGrid"></div>
+    <p class="muted" id="wardrobeEmpty">Nothing saved yet — try on a garment above and tap “Save to wardrobe”.</p>
+    <button class="btn ghost" id="clearWardrobeBtn" type="button" hidden>Clear wardrobe</button>
+  </section>
+
+  <!-- SHOP -->
+  <section id="shop" class="section wrap">
+    <h2>Shop — buy the real thing</h2>
+    <p class="section-sub">Prices are in USD. “Buy” is a simulated checkout for this hackathon demo — no payment is taken and no order is placed.</p>
+    <div class="shop-grid" id="shopGrid"></div>
+  </section>
+
+  <!-- HOW / ABOUT -->
+  <section id="how" class="section wrap">
+    <h2>How it works</h2>
+    <ol class="how-list">
+      <li><strong>Upload a seated photo.</strong> Front-facing, in your chair, plain background. Adults only, with consent.</li>
+      <li><strong>Pick an adaptive garment.</strong> Filter by the feature you need — seated-cut, magnets, open-back, side-zip.</li>
+      <li><strong>Clothsy AI dresses you.</strong> Our server sends your photo and the garment to the Clothsy API (your photo never goes to the browser's code or a public repo). The result comes back in under a minute.</li>
+      <li><strong>Read your seated-fit report.</strong> Four checks — hem ride-up, lap drape, closure reach, seated length — each with a plain-English tip.</li>
+      <li><strong>Save the look.</strong> Your wardrobe lives on your device. Compare before/after, share the look, or buy the real garment.</li>
+    </ol>
+    <div class="about-box">
+      <h3>Why seated try-on matters</h3>
+      <p>Standard clothing is drafted for a standing body. Sit down and stay seated all day, and the pattern fights you: shirt backs ride up and expose your waist, trouser hems climb to the calf, waistbands dig into your stomach, sleeves catch in the wheels, back pockets press into the seat. Adaptive clothing fixes this with a longer back rise (+7 cm), a lower front rise (−5 cm), pre-bent knees, weighted hems, magnets instead of buttons, and side zips with pull rings. But until now, no virtual try-on showed you any of that <em>while seated</em> — so 75 million wheelchair users shop online blind, and retailers eat the returns. SitFit closes that loop.</p>
+      <h3>Consent &amp; honesty</h3>
+      <ul>
+        <li>Only photos of <strong>consenting adults (18+)</strong> — never children, never photos of other people without their consent.</li>
+        <li>Every try-on result is <strong>clearly labelled AI-generated</strong>.</li>
+        <li>The demo photo on this page is <strong>AI-generated</strong> (not a real person) so nobody's real photo is used for demonstration.</li>
+        <li>Your uploaded photo is sent to the Clothsy API only to make your try-on, and is <strong>not stored</strong> by SitFit.</li>
+        <li>The seated-fit report is rule-based, from the garment's design features and published seated-fit research — it is <strong>not</strong> a measurement of the AI image.</li>
+      </ul>
+      <h3>Built with</h3>
+      <p>Clothsy API (virtual try-on) · Node.js server proxy (the API key never reaches the browser) · plain HTML/CSS/JS frontend · localStorage wardrobe. Track: <strong>Fashion for Everyone</strong>. Team GEMMA WORKS.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>SitFit</strong> — the fitting room that works sitting down. Built for HackTheFashion Global'26 by GEMMA WORKS.</p>
+    <p class="muted small">Try-on images are AI-generated. Demo photo is AI-generated. Prices are demo prices in USD; checkout is simulated. Clothsy is a trademark of its owner.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
